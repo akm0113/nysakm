@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나랑 결혼할래?</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .text-mainTitle {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .text-normal {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #000000;
+        }
+
+        /* 사진 크기를 적당하게 조절하는 스타일 */
+        .propose-img-wrapper {
+            width: 100%;
+            max-width: 350px; /* 사진의 최대 너비를 350px로 제한 */
+            margin: 0 auto 40px auto; /* 중앙 정렬 및 아래 버튼과의 간격(40px) */
+        }
+
+        .propose-img-wrapper img {
+            width: 100%; /* 부모(350px) 너비에 맞춤 */
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #a3c4e9;
+            display: block;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        .no-btn-wrapper {
+            width: 120px;
+            height: 55px;
+        }
+
+        .btn {
+            width: 120px;
+            height: 55px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #a3c4e9;
+            color: white;
+        }
+
+        .btn-yes:hover { transform: scale(1.05); }
+
+        .btn-no {
+            background-color: #e2e2e2;
+            color: rgb(100, 100, 100);
+            border: 1px solid #e2e2e2;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1 class="text-mainTitle">나랑 결혼할래?</h1>
+        <p class="text-normal">평생을 경민이와 함께 할래?</p>
+
+        <div class="propose-img-wrapper">
+            <img src="img/을왕리.png" alt="우리 사진">
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-yes" onclick="celebrate()">Yes</button>
+            <div class="no-btn-wrapper">
+                <button id="noBtn" class="btn btn-no" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function celebrate() {
+        // 바로 페이지 이동
+        location.href = 'yes.html'; 
+    }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '9999';
+        }
+
+        function celebrate() {
+    location.href = 'yes.html'; // Yes 버튼 누르면 영상 페이지로!
+}
+    </script>
+</body>
+</html>

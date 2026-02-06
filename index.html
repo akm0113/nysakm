@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYS</title>
+    <style>
+        body {
+            background-color: #f5f8ff;
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(163, 196, 233, 0.3);
+            text-align: center;
+            width: 300px;
+        }
+        h2 { color: #a3c4e9; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        button {
+            background-color: #a3c4e9;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>비밀번호 입력</h2>
+        <p style="color: #888; font-size: 0.9rem;">너와 나만의 비밀번호</p>
+        <input type="password" id="pwField" placeholder="비밀번호 4자리">
+        <button onclick="checkPassword()">입력하기</button>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pw = document.getElementById('pwField').value;
+            // 비밀번호를 원하는 4자리로 수정하세요 (예: 1234)
+            if (pw === "0408") {
+                location.href = 'main.html';
+            } else {
+                alert("비밀번호 틀렸는데요...");
+            }
+        }
+        // 엔터키 지원
+        document.getElementById('pwField').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>

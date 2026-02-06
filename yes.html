@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나윤성은 안경민 거</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* 배경 영상 스타일 */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1; /* 콘텐츠보다 뒤에 위치 */
+            object-fit: cover; /* 영상을 화면에 꽉 채움 */
+            /* 배경이 너무 밝아 글씨가 안 보일 경우 아래 filter를 조절하세요 */
+            filter: brightness(0.8); 
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.5); /* 배경을 약간 더 투명하게 조절 */
+            backdrop-filter: blur(5px); /* 뒤 배경 영상을 살짝 흐리게 해서 글씨 강조 */
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+            animation: fadeIn 2s ease-in-out;
+            max-width: 80%;
+        }
+
+        h1 { color: #d81b60; font-size: 2.5rem; margin-bottom: 20px; }
+        p { color: #333; line-height: 1.8; font-size: 1.3rem; font-weight: 500; }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 15; /* 영상보다 앞에, 콘텐츠와 비슷하게 */
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="img/영상.mp4" type="video/mp4">
+        브라우저가 영상을 지원하지 않습니다.
+    </video>
+
+    <div class="content">
+        <h1>평생을 경민이와 함께</h1>
+        <p>
+            오빠 귀여워 사랑해<br>
+            쪽쪽쪽 ♥ <br><br>
+            <strong>나윤성은 평생 내 거야</strong>
+        </p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
